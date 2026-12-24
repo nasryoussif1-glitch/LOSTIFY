@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOSTIFY | Find What's Lost</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">LOST<span>IFY</span></h2>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#lost">Lost Items</a>
+            <a href="#found">Found Items</a>
+            <a href="#about">About</a>
+        </div>
+
+        <button class="report-btn" onclick="openModal()">+ Report Item</button>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <span class="badge">YOUR SMART LOST & FOUND PLATFORM</span>
+
+        <h1>Lost Something?<br>
+        <span>Let's Find It.</span></h1>
+
+        <p>
+            Don't worry about losing your belongings.
+            LOSTIFY connects people and helps lost items
+            find their way home.
+        </p>
+
+        <div class="hero-buttons">
+            <button onclick="openModal()">Report Lost Item</button>
+            <a href="#lost">Explore Items</a>
+        </div>
+
+        <div class="stats">
+            <div>
+                <h2 id="totalItems">0</h2>
+                <p>Total Reports</p>
+            </div>
+
+            <div>
+                <h2 id="lostCount">0</h2>
+                <p>Lost Items</p>
+            </div>
+
+            <div>
+                <h2 id="foundCount">0</h2>
+                <p>Found Items</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <div class="floating-card">
+            <div class="icon">🔎</div>
+            <h3>Find Your Belongings</h3>
+            <p>Every lost item deserves a second chance.</p>
+        </div>
+    </div>
+
+</section>
+
+<section class="search-section">
+
+    <h2>Find What You're Looking For</h2>
+
+    <div class="search-box">
+        <input type="text" id="searchInput"
+        placeholder="Search for an item...">
+
+        <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Wallet">Wallet</option>
+            <option value="Keys">Keys</option>
+            <option value="Documents">Documents</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <button onclick="searchItems()">Search</button>
+    </div>
+
+</section>
+
+<section class="items-section" id="lost">
+
+    <div class="section-heading">
+        <div>
+            <span>DISCOVER</span>
+            <h2>Recently Reported Items</h2>
+        </div>
+
+        <button onclick="openModal()">+ Add Report</button>
+    </div>
+
+    <div class="filter-buttons">
+        <button class="active" onclick="filterItems('all',this)">All</button>
+        <button onclick="filterItems('Lost',this)">Lost Items</button>
+        <button onclick="filterItems('Found',this)">Found Items</button>
+    </div>
+
+    <div class="items-grid" id="itemsGrid"></div>
+
+    <div class="empty-message" id="emptyMessage">
+        No items found. Be the first to report something!
+    </div>
+
+</section>
+
+<section class="about-section" id="about">
+
+    <span>WHY LOSTIFY?</span>
+
+    <h2>Making Lost Things Found Again.</h2>
+
+    <p>
+        LOSTIFY is designed to make finding lost belongings
+        easier, faster and more accessible.
+        Connect with people and help each other.
+    </p>
+
+    <div class="features">
+
+        <div class="feature">
+            <h2>🔍</h2>
+            <h3>Easy Search</h3>
+            <p>Find items quickly using our search system.</p>
+        </div>
+
+        <div class="feature">
+            <h2>📍</h2>
+            <h3>Location Details</h3>
+            <p>Know where an item was lost or found.</p>
+        </div>
+
+        <div class="feature">
+            <h2>🤝</h2>
+            <h3>Community</h3>
+            <p>Help people recover their belongings.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <h2>LOST<span>IFY</span></h2>
+    <p>Every lost thing has a way back home.</p>
+    <p>© 2026 LOSTIFY. All Rights Reserved.</p>
+</footer>
+
+<!-- REPORT MODAL -->
+
+<div class="modal" id="reportModal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal()">×</span>
+
+        <h2>Report An Item</h2>
+
+        <form id="reportForm">
+
+            <input type="text" id="itemName"
+            placeholder="Item Name" required>
+
+            <select id="itemType" required>
+                <option value="Lost">I Lost Something</option>
+                <option value="Found">I Found Something</option>
+            </select>
+
+            <select id="itemCategory" required>
+                <option value="Electronics">Electronics</option>
+                <option value="Wallet">Wallet</option>
+                <option value="Keys">Keys</option>
+                <option value="Documents">Documents</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <input type="text" id="itemLocation"
+            placeholder="Location" required>
+
+            <textarea id="itemDescription"
+            placeholder="Describe the item..." required></textarea>
+
+            <input type="text" id="userName"
+            placeholder="Your Name" required>
+
+            <input type="tel" id="userPhone"
+            placeholder="Phone / WhatsApp" required>
+
+            <input type="file" id="itemImage" accept="image/*">
+
+            <button type="submit">Publish Report</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
